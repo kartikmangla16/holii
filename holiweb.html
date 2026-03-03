@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Holi! 🎨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Rozha+One&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#ff0055 1px, transparent 1px), radial-gradient(#ffcc00 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: 0 0, 25px 25px;
+            opacity: 0.1;
+            z-index: 0;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { background-position: 0 0, 25px 25px; }
+            100% { background-position: 50px 50px, 75px 75px; }
+        }
+
+        /* --- PAGE 1: NAME ENTRY --- */
+        #page-1 {
+            text-align: center;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            border: 5px solid #ff0055;
+            transition: all 0.5s ease;
+            width: 90%;
+            max-width: 400px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        h1 {
+            color: #ff0055;
+            font-family: 'Rozha One', serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px #ffcc00;
+        }
+
+        input {
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 3px solid #ddd;
+            border-radius: 15px;
+            width: 100%;
+            margin-bottom: 25px;
+            outline: none;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #ff0055;
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.3);
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            background: linear-gradient(45deg, #ff0055, #ffcc00);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 0, 85, 0.4);
+            transition: transform 0.2s;
+            width: 100%;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* --- PAGE 2: CELEBRATION --- */
+        #page-2 {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+        }
+
+        .message-container {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 25px;
+            border: 5px solid #ffcc00;
+            box-shadow: 0 0 40px rgba(255, 204, 0, 0.6);
+            max-width: 85%;
+            animation: popIn 1s ease;
+        }
+
+        .message-text {
+            font-size: 1.3rem;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #ff0055;
+            font-weight: bold;
+            font-size: 1.5rem;
+            display: block;
+            margin: 10px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- THE CUTE CHARACTER --- */
+        #cute-character {
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 100px;
+            z-index: 15;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.2));
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-20px); }
+        }
+
+        /* --- ACTIVITY BUTTONS --- */
+        .activity-bar {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 30;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .act-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .act-btn:active {
+            transform: scale(0.8);
+        }
+
+        .btn-color { background: #ff0055; color: white; }
+        .btn-pichkari { background: #00ccff; color: white; }
+        .btn-balloon { background: #ffcc00; color: white; }
+        .btn-share { background: #333; color: white; }
+
+        /* --- GUESTBOOK --- */
+        .guestbook {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 40;
+            max-width: 80%;
+            display: none;
+            text-align: center;
+        }
+
+        .guestbook h3 {
+            color: #ff0055;
+            margin-bottom: 10px;
+        }
+
+        .guestbook-list {
+            max-height: 200px;
+            overflow-y: auto;
+            text-align: left;
+            margin-top: 10px;
+        }
+
+        .guestbook-item {
+            padding: 5px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        .close-guestbook {
+            margin-top: 10px;
+            background: #ccc;
+            font-size: 1rem;
+            padding: 5px 15px;
+        }
+
+        /* --- ANIMATIONS --- */
+        .color-particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: floatUp linear forwards;
+        }
+
+        .projectile {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 50px;
+            height: 70px;
+            background: red;
+            border-radius: 50%;
+            opacity: 0.9;
+            animation: balloonFloat linear forwards;
+            cursor: pointer;
+            z-index: 5;
+        }
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background: rgba(0,0,0,0.3);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes balloonFloat {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            80% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element -->
+    <audio id="holi-audio" loop>
+        <source src="pickarii.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="bg-pattern"></div>
+
+    <!-- PAGE 1: Name Entry -->
+    <div id="page-1">
+        <h1>Happy Holi! 🎨</h1>
+        <p style="margin-bottom: 20px; color: #666;">Enter your name to start the fun:</p>
+        <input type="text" id="username" placeholder="Your Name" autocomplete="off">
+        <br>
+        <button onclick="startCelebration()">Start Celebration 🚀</button>
+    </div>
+
+    <!-- PAGE 2: Celebration -->
+    <div id="page-2">
+        <div class="message-container">
+            <h2 style="color: #ff0055; font-family: 'Rozha One'; margin-bottom: 10px;">Happy Holi!</h2>
+            <p class="message-text">
+                May God bless you with lots of happiness and your upcoming life filled with full of coloured colours and with <span class="highlight">Man Pasandida Life Partner</span> with love 💗🧿
+            </p>
+        </div>
+        
+        <!-- The Cute Character -->
+        <div id="cute-character">🐼</div>
+
+        <!-- Activity Buttons -->
+        <div class="activity-bar">
+            <button class="act-btn btn-color" onclick="throwColors()">🎨</button>
+            <button class="act-btn btn-pichkari" onclick="shootPichkari()">💦</button>
+            <button class="act-btn btn-balloon" onclick="spawnBalloon()">🎈</button>
+            <button class="act-btn btn-share" onclick="shareWebsite()">📤</button>
+        </div>
+
+        <!-- Guestbook -->
+        <div class="guestbook" id="guestbook">
+            <h3>🎉 Guestbook 🎉</h3>
+            <div class="guestbook-list" id="guestbook-list">
+                <!-- Names will appear here -->
+            </div>
+            <button class="close-guestbook" onclick="closeGuestbook()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('holi-audio');
+        const page1 = document.getElementById('page-1');
+        const page2 = document.getElementById('page-2');
+        const character = document.getElementById('cute-character');
+        const colors = ['#ff0055', '#ffcc00', '#00ff00', '#00ccff', '#ff00ff', '#ffff00'];
+
+        function startCelebration() {
+            const name = document.getElementById('username').value;
+            
+            if(name.trim() === "") {
+                alert("Please enter your name first!");
+                return;
+            }
+
+            // Save name to Guestbook
+            saveToGuestbook(name);
+
+            // Play Audio
+            audio.volume = 0.6;
+            audio.play().catch(e => console.log("Audio play failed:", e));
+
+            // Switch Screens
+            page1.style.opacity = '0';
+            setTimeout(() => {
+                page1.style.display = 'none';
+                page2.style.display = 'block';
+                
+                // Start animations
+                startAnimations();
+            }, 500);
+        }
+
+        function startAnimations() {
+            // Run different animation loops
+            setInterval(createColorRain, 100);
+            setInterval(createBalloon, 1500);
+            setInterval(shootFromCharacter, 2000); // Panda shoots every 2 seconds
+        }
+
+        // 1. Color Rain (Background particles)
+        function createColorRain() {
+            const particle = document.createElement('div');
+            particle.classList.add('color-particle');
+            
+            const size = Math.random() * 20 + 10;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            particle.style.left = `${Math.random() * 100}vw`;
+            particle.style.top = `${Math.random() * 100}vh`;
+            particle.style.animationDuration = `${Math.random() * 3 + 2}s`;
+
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 5000);
+        }
+
+        // 2. Balloons
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            
+            balloon.style.left = `${Math.random() * 90}vw`;
+            balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.animationDuration = `${Math.random() * 3 + 4}s`;
+
+            document.body.appendChild(balloon);
+
+            setTimeout(() => {
+                balloon.remove();
+            }, 7000);
+        }
+
+        // 3. Shoot from Character (The Cute Panda)
+        function shootFromCharacter() {
+            const rect = character.getBoundingClientRect();
+            const startX = rect.left + rect.width / 2;
+            const startY = rect.top;
+
+            // Create a projectile
+            const projectile = document.createElement('div');
+            projectile.classList.add('projectile');
+            
+            const size = Math.random() * 15 + 10;
+            projectile.style.width = `${size}px`;
+            projectile.style.height = `${size}px`;
+            projectile.style.background = colors[Math.floor(Math.random() * colors.length)];
+            projectile.style.borderRadius = '50%';
+            
+            projectile.style.left = `${startX}px`;
+            projectile.style.top = `${startY}px`;
+            
+            document.body.appendChild(projectile);
+
+            // Animate towards center (user's face)
+            const targetX = window.innerWidth / 2;
+            const targetY = window.innerHeight / 2;
+            
+            const duration = 1000; // 1 second to reach center
+            const startTime = performance.now();
+
+            function animateProjectile(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+
+                // Linear interpolation
+                const currentX = startX + (targetX - startX) * progress;
+                const currentY = startY + (targetY - startY) * progress;
+
+                projectile.style.left = `${currentX}px`;
+                projectile.style.top = `${currentY}px`;
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateProjectile);
+                } else {
+                    // Hit! Create explosion effect
+                    createExplosion(targetX, targetY);
+                    projectile.remove();
+                }
+            }
+
+            requestAnimationFrame(animateProjectile);
+        }
+
+        // Explosion effect when projectile hits center
+        function createExplosion(x, y) {
+            for(let i=0; i<10; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('color-particle');
+                particle.style.width = '5px';
+                particle.style.height = '5px';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                
+                // Random direction
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 50 + 20;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                particle.style.transform = `translate(${tx}px, ${ty}px)`;
+                particle.style.animationDuration = '0.5s';
+                
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 500);
+            }
+        }
+
+        // --- ACTIVITY FUNCTIONS ---
+
+        // Throw Colors
+        function throwColors() {
+            const rect = character.getBoundingClientRect();
+            const startX = rect.left + rect.width / 2;
+            const startY = rect.top;
+
+            for(let i=0; i<20; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('color-particle');
+                particle.style.width = '10px';
+                particle.style.height = '10px';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.left = `${startX}px`;
+                particle.style.top = `${startY}px`;
+                
+                // Random direction
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 100 + 50;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                particle.style.transform = `translate(${tx}px, ${ty}px)`;
+                particle.style.animationDuration = '1s';
+                
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+
+        // Shoot Pichkari
+        function shootPichkari() {
+            const rect = character.getBoundingClientRect();
+            const startX = rect.left + rect.width / 2;
+            const startY = rect.top;
+
+            for(let i=0; i<10; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('color-particle');
+                particle.style.width = '5px';
+                particle.style.height = '5px';
+                particle.style.background = '#00ccff';
+                particle.style.left = `${startX}px`;
+                particle.style.top = `${startY}px`;
+                
+                // Random direction
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 100 + 50;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                particle.style.transform = `translate(${tx}px, ${ty}px)`;
+                particle.style.animationDuration = '1s';
+                
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+
+        // Spawn Balloon
+        function spawnBalloon() {
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            
+            balloon.style.left = `${Math.random() * 90}vw`;
+            balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.animationDuration = `${Math.random() * 3 + 4}s`;
+
+            document.body.appendChild(balloon);
+
+            setTimeout(() => {
+                balloon.remove();
+            }, 7000);
+        }
+
+        // --- GUESTBOOK FUNCTIONS ---
+
+        function saveToGuestbook(name) {
+            let guestbook = JSON.parse(localStorage.getItem('holiGuestbook')) || [];
+            guestbook.push(name);
+            localStorage.setItem('holiGuestbook', JSON.stringify(guestbook));
+            updateGuestbook();
+        }
+
+        function updateGuestbook() {
+            const guestbookList = document.getElementById('guestbook-list');
+            const guestbook = JSON.parse(localStorage.getItem('holiGuestbook')) || [];
+            
+            guestbookList.innerHTML = '';
+            guestbook.forEach(name => {
+                const item = document.createElement('div');
+                item.classList.add('guestbook-item');
+                item.textContent = name;
+                guestbookList.appendChild(item);
+            });
+        }
+
+        function openGuestbook() {
+            document.getElementById('guestbook').style.display = 'block';
+            updateGuestbook();
+        }
+
+        function closeGuestbook() {
+            document.getElementById('guestbook').style.display = 'none';
+        }
+
+        // --- SHARE FUNCTION ---
+
+        function shareWebsite() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Happy Holi!',
+                    text: 'Check out my Holi wish! 🎨',
+                    url: window.location.href
+                }).then(() => {
+                    console.log('Thanks for sharing!');
+                })
+                .catch((error) => {
+                    console.log('Error sharing:', error);
+                });
+            } else {
+                // Fallback for browsers that don't support share
+                alert('Share link copied to clipboard!');
+                navigator.clipboard.writeText(window.location.href);
+            }
+        }
+
+        // Initialize Guestbook
+        updateGuestbook();
+    </script>
+</body>
+</html>
